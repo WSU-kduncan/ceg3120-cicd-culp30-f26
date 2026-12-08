@@ -1,0 +1,80 @@
+[
+  {
+  
+  "id": "redeploy-app",
+
+    "execute-command": "/home/ubuntu/ceg3120-cicd-lastname-f26/deployment/refresh.sh",
+
+    "command-working-directory": "/home/ubuntu/ceg3120-cicd-lastname-f26/deployment",
+
+    "pass-environment-to-command": [
+      {
+
+        "source": "payload",
+
+        "name": "repository.full_name",
+
+        "envname": "REPO_NAME"
+      }
+    ],
+
+"trigger-rule": {
+      "and": [
+        {
+
+          "match": {
+        
+    "type": "payload-hmac-sha256",
+
+            "secret": "YOUR_SHARED_SECRET_KEY",
+
+            "parameter": {
+
+              "source": "header",
+
+              "name": "X-Hub-Signature-256"
+            }
+          }
+        },
+{
+          "match": {
+
+            "type": "value",
+
+            "value": "completed",
+
+            "parameter": {
+
+              "source": "payload",
+
+              "name": "action"
+            }
+
+          }
+        },
+        {
+          "match": {
+ 
+ 	          "type": "value",
+
+        	    "value": "success",
+
+     		       "parameter": {
+
+              "source": "payload",
+
+              "name": "workflow_run.conclusion"
+            }
+
+          }
+
+        }
+
+      ]
+
+    }
+
+  }
+
+]
+
